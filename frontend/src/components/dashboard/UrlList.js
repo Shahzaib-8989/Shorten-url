@@ -13,6 +13,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { useUrls } from '../../context/UrlContext';
 import LoadingSpinner from '../ui/LoadingSpinner';
+import Modal from '../ui/Modal';
 import toast from 'react-hot-toast';
 
 const UrlList = () => {
@@ -44,15 +45,21 @@ const UrlList = () => {
     }
   };
 
+  const [deleteConfirm, setDeleteConfirm] = useState({ show: false, url: null });
+
   const handleDeleteUrl = async (urlId, title) => {
-    if (window.confirm(`Are you sure you want to delete "${title || 'this URL'}"?`)) {
-      try {
-        await deleteUrl(urlId);
-        toast.success('URL deleted successfully');
-        fetchUrls({ page, limit, sortBy, sortOrder, search: searchTerm });
-      } catch (error) {
-        toast.error('Failed to delete URL');
-      }
+    setDeleteConfirm({ show: true, url: { id: urlId, title } });
+  };
+
+  const confirmDelete = async () => {
+    try {
+      await deleteUrl(deleteConfirm.url.id);
+      toast.success('URL deleted successfully');
+      fetchUrls({ page, limit, sortBy, sortOrder, search: searchTerm });
+      setDeleteConfirm({ show: false, url: null });
+    } catch (error) {
+      toast.error('Failed to delete URL');
+      setDeleteConfirm({ show: false, url: null });
     }
   };
 
@@ -312,6 +319,36 @@ const UrlList = () => {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <Modal
+        isOpen={deleteConfirm.show}
+        onClose={() => setDeleteConfirm({ show: false, url: null })}
+        title="Delete URL"
+      >
+        <div className="space-y-4">
+          <p className="text-gray-600">
+            Are you sure you want to delete "{deleteConfirm.url?.title || 'this URL'}"?
+          </p>
+          <p className="text-sm text-gray-500">
+            This action cannot be undone. All analytics data for this URL will be permanently lost.
+          </p>
+          <div className="flex justify-end space-x-3">
+            <button
+              onClick={() => setDeleteConfirm({ show: false, url: null })}
+              className="btn-outline"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={confirmDelete}
+              className="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200"
+            >
+              Delete URL
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
