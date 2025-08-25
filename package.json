@@ -1,0 +1,44 @@
+{
+  "name": "url-shortener-full-stack",
+  "version": "1.0.0",
+  "description": "A comprehensive URL shortening service with analytics, similar to bit.ly",
+  "main": "index.js",
+  "scripts": {
+    "install-deps": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "test": "cd backend && npm test && cd ../frontend && npm test",
+    "deploy": "npm run build && vercel --prod"
+  },
+  "keywords": [
+    "url-shortener",
+    "analytics",
+    "bitly",
+    "link-management",
+    "qr-code",
+    "node.js",
+    "react",
+    "mongodb",
+    "express"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/url-shortener.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/url-shortener/issues"
+  },
+  "homepage": "https://github.com/yourusername/url-shortener#readme"
+}

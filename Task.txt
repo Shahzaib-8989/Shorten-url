@@ -1,0 +1,37 @@
+Task: URL Shortener with Analytics
+Objective
+Build a URL shortener service with basic analytics, similar to bit.ly.
+
+Backend (Node.js + Express + MongoDB)
+	•	User authentication: Signup/Login (JWT).
+	•	APIs: 
+	•	Shorten a URL (POST /urls → returns short code)
+	•	Redirect from short URL to original URL (GET /:shortCode)
+	•	Get list of user's shortened URLs (GET /urls)
+	•	Get analytics per URL: number of clicks, last clicked date
+	•	Tricky Part: 
+	•	Make short codes unique, short, and URL-safe
+	•	Handle race conditions if multiple users shorten the same URL simultaneously
+	•	Track analytics without slowing down redirects (consider lightweight logging)
+
+Frontend (React)
+	•	Login/Signup pages
+	•	Dashboard page: 
+	•	List user’s URLs and analytics
+	•	Add new URL
+	•	Edit/delete URLs
+	•	Simple but clean UI
+
+Bonus Features
+	•	QR code generation for each short URL
+	•	Filtering URLs by clicks
+	•	Expiry date for short URLs
+
+
+Deliverables
+	•	GitHub repo with instructions
+	•	Backend and frontend fully functional
+	•	Clean, modular code
+	•	README explaining short code generation and analytics design
+	•	Deploy on Vercel
+ 
